@@ -1,4 +1,5 @@
 <template>
+  <!-- Simple informational page with responsive vertical alignment. -->
   
   <div class="about">
     <h1>This is an about page</h1>

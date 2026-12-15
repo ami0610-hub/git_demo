@@ -1,4 +1,5 @@
 <template>
+  <!-- Student landing page with navigation actions and an optional course table. -->
   
   <div class="hello-container">
     <h1>Hello World! 🎉</h1>
@@ -62,17 +63,20 @@ const statusMessage = ref('')
 const hasSearched = ref(false)
 
 
+// End the local session and navigate back to the login screen.
 const goBack = () => {
   localStorage.clear()
   router.push('/')
 }
 
 
+// Open the raw course endpoint in a separate browser tab.
 const openCourseApi = () => {
   window.open('http://localhost:8080/api/courses', '_blank');
 }
 
 
+// Fetch courses and update the table, empty state, and loading state.
 const fetchCourses = async () => {
   loading.value = true
   statusMessage.value = ''

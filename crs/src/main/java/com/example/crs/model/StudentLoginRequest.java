@@ -1,5 +1,6 @@
 package com.example.crs.model;
 
+// Request payload fields accepted by the login endpoint.
 public class StudentLoginRequest {
     private String userId;
     private String password;

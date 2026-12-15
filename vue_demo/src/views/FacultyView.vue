@@ -1,4 +1,5 @@
 <template>
+  <!-- Faculty workspace: course entry, feedback, and the current course list. -->
   <div class="container">
     <div class="header">
       <h1>Faculty Course Management</h1>
@@ -57,6 +58,7 @@ const newTitle = ref('')
 const message = ref('')
 
 // Load courses automatically when page opens
+// Retrieve the current course list from the backend.
 const fetchCourses = async () => {
   try {
     const res = await fetch('http://localhost:8080/api/courses')
@@ -69,6 +71,7 @@ const fetchCourses = async () => {
 }
 
 // Submit new course via POST request
+// Submit a new course, report the result, and refresh the displayed list.
 const createCourse = async () => {
   message.value = ''
   try {
@@ -95,11 +98,13 @@ const createCourse = async () => {
 }
 
 const logout = () => {
+  // Clear stored session data and return to the login screen.
   localStorage.clear()
   router.push('/')
 }
 
 // Automatically fetch courses on component mount
+// Load courses as soon as the faculty page is mounted.
 onMounted(() => {
   fetchCourses()
 })

@@ -23,7 +23,7 @@
   --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
 }
 
-/* semantic color variables for this project */
+/* Define project-level colors and spacing using the palette above. */
 :root {
   --color-background: var(--vt-c-white);
   --color-background-soft: var(--vt-c-white-soft);
@@ -39,6 +39,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Switch semantic colors when the operating system prefers dark mode. */
   :root {
     --color-background: var(--vt-c-black);
     --color-background-soft: var(--vt-c-black-soft);

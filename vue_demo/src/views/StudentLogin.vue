@@ -6,6 +6,7 @@
     <div class="edit-form">
       <h4>Login</h4>
       <form @submit.prevent="login">
+        <!-- Choose which account type the backend should authenticate. -->
         <div style="margin: 10px 0;">
 	<label style="margin-right: 15px;">
 		<input 
@@ -42,7 +43,7 @@
       </form> 
       <p v-if="message" style="color: red;">{{ message }}</p>
     </div>
-    <!-- NEW: Create Student Info Modal Pop-up -->
+    <!-- Registration dialog for entering a new student's account details. -->
     <div v-if="showModal" class="modal-overlay">
       <div class="modal-card">
         <h4>Create Student Account</h4>
@@ -101,6 +102,7 @@ export default {
   },
   methods: {
 
+    // Authenticate the selected role, store session details, and route by role.
     login() {
       LoginService.login(this.studentLoginRequest)
         .then(response => {
@@ -137,18 +139,18 @@ export default {
     },
 
 
+    // Open the registration dialog.
     openCreateModal() {
       this.showModal = true;
     },    
 
+    // Close the dialog and clear the registration form fields.
     closeCreateModal() {
       this.showModal = false;
       this.newStudent = { studentId: "", password: "", name: "", email: "" };
     },    
     // NEW: Handle the registration logic
-    
-
-
+    // Send the registration form to the backend and show its result.
     submitRegistration() {
       LoginService.register(this.newStudent)
         .then(response => {

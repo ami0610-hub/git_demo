@@ -1,6 +1,7 @@
 
 @import './base.css';
 
+/* Set the centered application frame and shared link styling. */
 #app {
   max-width: 1280px;
   margin: 0 auto;

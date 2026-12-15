@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 
+// Provide standard persistence operations and query methods for course data.
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
 
