@@ -23,10 +23,12 @@ import java.util.concurrent.ConcurrentHashMap;
 public class StudentController {
 
 
+    // In-memory account store shared by requests while this server is running.
     private static final Map<String, Student> studentDatabase =
             new ConcurrentHashMap<>();
 
 
+    // Add a sample student account for local demonstration.
     static {
         Student defaultStudent = new Student();
         defaultStudent.setStudentId("1001");
@@ -37,6 +39,7 @@ public class StudentController {
     }
 
 
+    // Authenticate either a faculty account or a registered student account.
     @PostMapping("/login")
     public ResponseEntity<?> login(
             @RequestBody StudentLoginRequest loginRequest) {
@@ -104,6 +107,7 @@ public class StudentController {
 
 
 
+    // Validate and register a student, rejecting duplicate IDs.
     @PostMapping("/register")
     public ResponseEntity<?> registerStudent(@RequestBody Student newStudent) {
         // validate data, make sure not null

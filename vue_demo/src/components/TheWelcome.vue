@@ -1,6 +1,7 @@
 <script setup>
 
 
+// Gather the icons used by the welcome panel's resource categories.
 import WelcomeItem from './WelcomeItem.vue'
 import DocumentationIcon from './icons/IconDocumentation.vue'
 import ToolingIcon from './icons/IconTooling.vue'
@@ -9,6 +10,7 @@ import CommunityIcon from './icons/IconCommunity.vue'
 import SupportIcon from './icons/IconSupport.vue'
 
 
+// Ask the development server to open the project README in the editor.
 const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
 </script>
 

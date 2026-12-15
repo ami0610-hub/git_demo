@@ -15,11 +15,13 @@ import com.example.crs.model.CourseRepository;
 @SpringBootApplication
 public class CrsApplication {
 
+	// Start the Spring Boot application and its embedded web server.
 	public static void main(String[] args) {
 		SpringApplication.run(CrsApplication.class, args);
 	}
 
 
+	// Seed sample courses at startup, then print the current course list.
 	@Bean
 	ApplicationRunner init(CourseRepository repository) {
 		//lambda 

@@ -1,4 +1,5 @@
 <template>
+  <!-- Reusable row with named icon and heading slots plus free-form content. -->
   
   <div class="item">
     <i>

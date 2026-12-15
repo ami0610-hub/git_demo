@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "courses")
+// JPA entity representing a course row and its database-mapped fields.
 public class Course {
 
 

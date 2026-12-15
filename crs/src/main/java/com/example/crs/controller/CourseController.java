@@ -38,12 +38,14 @@ public class CourseController {
 	CourseRepository courseRepository;
 
 
+	// Basic endpoint used to confirm that the API is reachable.
 	@GetMapping("/")
 	public String home()
 	{
 		return "API is working";
 	}
 
+	// Return all courses or filter by title; report empty and error results.
 	@GetMapping("/courses")
 	public ResponseEntity<List<Course>> getAllCourses(@RequestParam(required = false) String title) {
 		try {
@@ -66,6 +68,7 @@ public class CourseController {
 	}
 
 
+	// Find one course by its database identifier.
 	@GetMapping("/courses/{id}")
 	public ResponseEntity<Course> getCourseById(@PathVariable("id") long id) {
 		Optional<Course> courseData = courseRepository.findById(id);
@@ -78,30 +81,8 @@ public class CourseController {
 	}
 
 
-//	@PostMapping("/courses")
-//	public ResponseEntity<Course> createTutorial(@RequestBody Course course) {
-//		try {
-//			Course _course = courseRepository.save(new Course(course.getCode(), course.getTitle()));
-//			return new ResponseEntity<>(_course, HttpStatus.CREATED);//201
-//		} catch (Exception e) {
-//			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-//		}
-//	}
-//	
-//	@PostMapping("/courses")
-//	public ResponseEntity<Course> addCourse(@RequestBody Course newCourse) {
-//		try {
-//	        Course savedCourse = courseRepository.save(newCourse);
-//
-//	        return ResponseEntity
-//	                .status(HttpStatus.CREATED)
-//	                .body(savedCourse);
-//
-//	    } catch (Exception e) {
-//	        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-//	    }
-//	}
 	
+	// Persist a new course and return the created record.
 	@PostMapping("/courses")
 	public ResponseEntity<Course> addCourse(@RequestBody Course newCourse) {
 	    // Save the new course using JPA repository
@@ -114,6 +95,7 @@ public class CourseController {
 
 
 
+	// Replace the editable fields of an existing course.
 	@PutMapping("/courses/{id}")
 	public ResponseEntity<Course> updateCourse(@PathVariable("id") long id, @RequestBody Course course) {
 		Optional<Course> courseData = courseRepository.findById(id);
@@ -129,6 +111,7 @@ public class CourseController {
 	}
 
 
+	// Delete one course by identifier.
 	@DeleteMapping("/courses/{id}")
 	public ResponseEntity<HttpStatus> deleteCourse(@PathVariable("id") long id) {
 		try {
@@ -139,6 +122,7 @@ public class CourseController {
 		}
 	}
 
+	// Remove every course from the repository.
 	@DeleteMapping("/courses")
 	public ResponseEntity<HttpStatus> deleteAllTutorials() {
 		try {

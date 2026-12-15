@@ -6,6 +6,7 @@ package com.example.crs.model;
 
 
 
+// Data object holding a student's account and contact information.
 public class Student {
     private String studentId;
     private String password;
